@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kết Quả Thanh Toán – TechStore</title>
+    <meta name="description" content="Kết quả giao dịch thanh toán qua cổng VNPAY" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ── Background ──────────────────────────────────────── -->
+    <div class="bg-gradient" aria-hidden="true"></div>
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <!-- ── Navbar ──────────────────────────────────────────── -->
+    <header class="navbar" role="banner">
+        <div class="nav-inner">
+            <div class="nav-logo">
+                <span class="logo-bolt" aria-hidden="true">⚡</span>
+                <span class="logo-name">TechStore</span>
+            </div>
+            <a href="/" class="btn-back-nav" aria-label="Back to homepage">
+                ← Trang chủ
+            </a>
+        </div>
+    </header>
+
+    <!-- ── Result Main ─────────────────────────────────────── -->
+    <main class="result-page" id="main-content">
+        <div class="page-wrapper">
+            <div class="result-wrapper">
+
+                <div class="result-card" id="result-card" role="main" aria-live="polite">
+
+                    <!-- Status icon -->
+                    <div class="result-status-icon" id="result-icon" aria-hidden="true"></div>
+
+                    <!-- Heading -->
+                    <h1 class="result-heading" id="result-heading">Đang xử lý...</h1>
+                    <p class="result-desc" id="result-desc"></p>
+
+                    <!-- Transaction details table -->
+                    <div class="txn-details" id="txn-details" style="display:none" aria-label="Transaction details">
+                        <p class="txn-details-title">Chi tiết giao dịch</p>
+                        <div class="txn-table" id="txn-table" role="table">
+                            <!-- Populated by result.js -->
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="result-actions">
+                        <a href="/" class="btn-result-home" id="btn-home">🏠 Về trang chủ</a>
+                        <button
+                            class="btn-result-print"
+                            id="btn-print"
+                            onclick="window.print()"
+                            type="button"
+                            aria-label="Print this page"
+                        >🖨️ In hóa đơn</button>
+                    </div>
+
+                </div><!-- /result-card -->
+
+            </div>
+        </div>
+    </main>
+
+    <script src="result.js"></script>
+</body>
+</html>

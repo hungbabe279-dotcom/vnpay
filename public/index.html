@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechStore – Mua sắm & Thanh toán VNPAY</title>
+    <meta name="description" content="Mua sắm công nghệ cao cấp, thanh toán an toàn qua cổng VNPAY Sandbox" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ── Background ──────────────────────────────────────── -->
+    <div class="bg-gradient" aria-hidden="true"></div>
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- ── Navbar ──────────────────────────────────────────── -->
+    <header class="navbar" role="banner">
+        <div class="nav-inner">
+            <div class="nav-logo" aria-label="TechStore Home">
+                <span class="logo-bolt" aria-hidden="true">⚡</span>
+                <span class="logo-name">TechStore</span>
+            </div>
+            <span class="nav-sandbox-tag">VNPAY Sandbox</span>
+        </div>
+    </header>
+
+    <!-- ── Main Content ────────────────────────────────────── -->
+    <main class="homepage" id="main-content">
+        <div class="page-wrapper">
+
+            <!-- Product Grid -->
+            <section class="product-grid" aria-label="Product detail">
+
+                <!-- Left: Product Visual -->
+                <div class="product-visual">
+                    <div class="product-showcase" role="img" aria-label="MacBook Pro M3">
+                        <div class="showcase-bg-glow" aria-hidden="true"></div>
+                        <div class="showcase-rings" aria-hidden="true">
+                            <div class="ring ring-1"></div>
+                            <div class="ring ring-2"></div>
+                            <div class="ring ring-3"></div>
+                        </div>
+                        <span class="product-icon" aria-hidden="true">💻</span>
+                        <span class="badge-new" aria-label="New product">NEW</span>
+                    </div>
+                    <div class="secure-note" aria-label="Security information">
+                        <span aria-hidden="true">🔒</span>
+                        Thanh toán bảo mật · Mã hoá HMAC-SHA512
+                    </div>
+                </div>
+
+                <!-- Right: Product Info -->
+                <div class="product-info-panel">
+
+                    <p class="product-category-tag">Laptop cao cấp · Apple Series</p>
+
+                    <h1 class="product-name">
+                        MacBook Pro 14"
+                        <span class="product-chip">M3 Pro Chip</span>
+                    </h1>
+
+                    <div class="product-rating-row">
+                        <span class="stars" aria-label="5 stars rating">★★★★★</span>
+                        <span class="review-count">4.9/5 · 2,847 đánh giá</span>
+                        <span class="in-stock">
+                            <span class="dot" aria-hidden="true"></span>
+                            Còn hàng
+                        </span>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="price-block">
+                        <p class="price-was">Giá gốc: <s>43,990,000đ</s></p>
+                        <div class="price-now" aria-label="Current price: 36,990,000 VND">
+                            36,990,000<span class="currency">đ</span>
+                        </div>
+                        <span class="savings-pill">🔥 Tiết kiệm 7,000,000đ · 16% OFF</span>
+                    </div>
+
+                    <!-- Specs -->
+                    <div class="specs-grid" aria-label="Product specifications">
+                        <div class="spec-chip"><span class="spec-ic" aria-hidden="true">⚡</span> M3 Pro 12‑core CPU</div>
+                        <div class="spec-chip"><span class="spec-ic" aria-hidden="true">🎮</span> 18‑core GPU</div>
+                        <div class="spec-chip"><span class="spec-ic" aria-hidden="true">🖥️</span> 36GB Unified Memory</div>
+                        <div class="spec-chip"><span class="spec-ic" aria-hidden="true">💾</span> 512GB SSD</div>
+                    </div>
+
+                    <div class="divider" role="separator"></div>
+
+                    <!-- Amount Input -->
+                    <div class="amount-block">
+                        <label class="amount-label" for="payment-amount">
+                            Số tiền thanh toán (VND)
+                        </label>
+                        <div class="amount-field">
+                            <span class="vnd-symbol" aria-hidden="true">₫</span>
+                            <input
+                                type="number"
+                                id="payment-amount"
+                                class="amount-input"
+                                value="36990000"
+                                min="5000"
+                                max="100000000"
+                                step="1000"
+                                placeholder="Nhập số tiền..."
+                                aria-label="Payment amount in VND"
+                            />
+                        </div>
+                        <div class="presets" role="group" aria-label="Quick amount presets">
+                            <button class="preset" id="preset-100k" onclick="setAmount(100000)" type="button">100K</button>
+                            <button class="preset" id="preset-500k" onclick="setAmount(500000)" type="button">500K</button>
+                            <button class="preset" id="preset-1m"   onclick="setAmount(1000000)" type="button">1M</button>
+                            <button class="preset" id="preset-full" onclick="setAmount(36990000)" type="button">Full</button>
+                        </div>
+                    </div>
+
+                    <!-- Pay Button -->
+                    <button
+                        class="btn-vnpay"
+                        id="btn-pay"
+                        onclick="startPayment()"
+                        type="button"
+                        aria-label="Pay with VNPAY"
+                    >
+                        <span class="btn-label" id="btn-label">
+                            <span aria-hidden="true">🏦</span>
+                            Thanh toán qua VNPAY
+                        </span>
+                        <span class="btn-loading" id="btn-loading" aria-label="Processing...">
+                            <span class="spinner" aria-hidden="true"></span>
+                            Đang kết nối...
+                        </span>
+                    </button>
+
+                    <!-- Trust badges -->
+                    <div class="trust-row" aria-label="Trust indicators">
+                        <span class="trust-item"><span aria-hidden="true">🏦</span> 40+ ngân hàng</span>
+                        <span class="trust-item"><span aria-hidden="true">🔐</span> SHA-512 Secure</span>
+                        <span class="trust-item"><span aria-hidden="true">⚡</span> Tức thì</span>
+                        <span class="trust-item"><span aria-hidden="true">✅</span> Sandbox test</span>
+                    </div>
+
+                    <!-- Error banner -->
+                    <div class="error-banner" id="error-banner" role="alert" aria-live="polite">
+                        <span aria-hidden="true">⚠️</span>
+                        <span id="error-text"></span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ── Test Cards Section ─────────────────────── -->
+            <section class="test-section" aria-label="VNPAY sandbox test cards">
+                <h2 class="section-heading">🧪 Thẻ Test VNPAY Sandbox</h2>
+                <div class="test-cards-grid">
+
+                    <article class="test-card" aria-label="NCB ATM card">
+                        <p class="card-type-label">Thẻ nội địa · ATM</p>
+                        <h3 class="card-bank-name">🏦 Ngân hàng NCB</h3>
+                        <p class="card-num">9704 1985 2619 1432 198</p>
+                        <div class="card-meta">
+                            <div class="card-meta-item">
+                                <span class="card-meta-key">Ngày hết hạn</span>
+                                <span class="card-meta-val">07/15</span>
+                            </div>
+                            <div class="card-meta-item">
+                                <span class="card-meta-key">OTP</span>
+                                <span class="card-meta-val">123456</span>
+                            </div>
+                            <div class="card-meta-item">
+                                <span class="card-meta-key">Tên chủ thẻ</span>
+                                <span class="card-meta-val">NGUYEN VAN A</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="test-card" aria-label="Visa credit card">
+                        <p class="card-type-label">Thẻ quốc tế · Credit</p>
+                        <h3 class="card-bank-name">💳 Visa International</h3>
+                        <p class="card-num">4456 5300 0000 1096</p>
+                        <div class="card-meta">
+                            <div class="card-meta-item">
+                                <span class="card-meta-key">Ngày hết hạn</span>
+                                <span class="card-meta-val">12/25</span>
+                            </div>
+                            <div class="card-meta-item">
+                                <span class="card-meta-key">CVV</span>
+                                <span class="card-meta-val">123</span>
+                            </div>
+                            <div class="card-meta-item">
+                                <span class="card-meta-key">OTP</span>
+                                <span class="card-meta-val">123456</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+        </div><!-- /page-wrapper -->
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <p>Nhóm 2 · Môn Thương mại điện tử · Tích hợp VNPAY Sandbox · 2025</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
